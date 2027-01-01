@@ -1,3 +1,37 @@
+/* Temporary New Year greeting: January 2027, UK time (GMT). */
+(() => {
+  const startsAt = Date.parse('2027-01-01T00:00:00Z');
+  const expiresAt = Date.parse('2027-01-16T00:00:00Z');
+  const now = Date.now();
+  if (now < startsAt || now >= expiresAt) return;
+
+  const banner = document.createElement('aside');
+  banner.className = 'new-year-banner';
+  banner.setAttribute('aria-label', 'New Year greeting');
+  const title = document.createElement('strong');
+  title.textContent = 'Happy New Year 2027!';
+  const message = document.createElement('p');
+  message.textContent = 'Thank you to all our clients for your trust and support. We wish you and your families health, happiness and a home you love.';
+  banner.append(title, message);
+  document.querySelector('main').before(banner);
+
+  let timer;
+  const checkExpiry = () => {
+    clearTimeout(timer);
+    const remaining = expiresAt - Date.now();
+    if (remaining <= 0) {
+      banner.remove();
+      window.removeEventListener('pageshow', checkExpiry);
+      document.removeEventListener('visibilitychange', checkExpiry);
+    } else {
+      timer = setTimeout(checkExpiry, Math.min(remaining, 2147483647));
+    }
+  };
+  checkExpiry();
+  window.addEventListener('pageshow', checkExpiry);
+  document.addEventListener('visibilitychange', checkExpiry);
+})();
+
 /* Navigation uses real page links; JavaScript only enhances photos and the form. */
 const menu=document.querySelector('.mobile-menu');
 document.addEventListener('click',event=>{if(menu?.open&&!menu.contains(event.target))menu.open=false;});

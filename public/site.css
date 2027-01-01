@@ -368,3 +368,27 @@ img { height: auto; }
 @media (min-width: 1051px) {
   .hero-copy h1 { font-size: clamp(3.8rem, 5.7vw, 6.6rem); line-height: .94; }
 }
+
+/* Full-width seasonal greeting, in the existing MAM colour palette. */
+.new-year-banner {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 1.125rem 1.5rem;
+  line-height: 1.45;
+}
+.new-year-banner strong {
+  display: block;
+  color: var(--signal);
+  font-size: 1.125rem;
+}
+.new-year-banner p {
+  max-width: 75rem;
+  margin: .25rem auto 0;
+  font-size: .9375rem;
+}
+@media (max-width: 620px) {
+  .new-year-banner { padding: .875rem 1rem; }
+  .new-year-banner strong { font-size: 1rem; }
+  .new-year-banner p { font-size: .875rem; }
+}
